@@ -16,7 +16,10 @@ bitflags = { version = "2.6.0", features = ["serde"] }
 ego-tree = "0.10.0"
 html5ever = "0.26.0"
 markup5ever_rcdom = "0.2.0"
-reqwest = "0.12.19"
+# Use rustls instead of the default native-tls backend so the build does not depend on
+# the system OpenSSL. native-tls -> openssl-sys fails to build against OpenSSL 4.x
+# (openssl-sys only supports up to OpenSSL 3). rustls is pure Rust and avoids this.
+reqwest = { version = "0.12.19", default-features = false, features = ["rustls-tls", "http2", "charset"] }
 scraper = "0.23.1"
 serde = "1.0.188"
 serde_json = "1.0.105"
